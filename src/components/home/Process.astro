@@ -1,0 +1,70 @@
+---
+import Icon from '../Icon.astro';
+import Scene from './Scene.astro';
+import { url } from '../../config';
+const steps = [
+  { title: 'Skenirajte račun', text: 'Kamerom telefona, slikom ili PDF-om. QR kod se pronalazi i na izgužvanom računu.' },
+  { title: 'Podaci stižu sami', text: 'Prodavac, PIB, stavke, porezi i iznos dolaze sa sajta Poreske uprave.' },
+  { title: 'Trošak se odobrava', text: 'Izabrani odobravaoci dobijaju zadatak, a brojač u meniju se menja uživo.' },
+  { title: 'Trošak ide klijentu', text: 'Odobren trošak ide na predmet i ulazi u sledeću fakturu koja odlazi na SEF.' }
+];
+---
+<section class="section process on-dark" id="kako-radi">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="h-1">Od fiskalnog računa do fakture klijentu</h2>
+      <p class="lead">Trošak sa terena završava na fakturi klijentu bez ijednog prepisanog broja.</p>
+    </div>
+    <div class="grid" data-process>
+      <div class="track"><span class="rail" aria-hidden="true"><span class="fill"></span></span>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class:list={['step', { active: i === 0 }]}>
+            <span class="dot" aria-hidden="true">{i + 1}</span>
+            <div class="copy"><h3 class="h-3">{s.title}</h3><p>{s.text}</p></div>
+            <div class="inline"><Scene n={i} /></div>
+          </li>
+        ))}
+      </ol></div>
+      <div class="stage" aria-hidden="true">{steps.map((_, i) => <div class:list={['slot', { active: i === 0 }]}><Scene n={i} /></div>)}</div>
+    </div>
+    <a href={url('/funkcionalnosti/troskovi-fiskalni-racuni/')} class="btn btn-ghost-dark">Više o troškovima <Icon name="arrow" /></a>
+  </div>
+</section>
+<style>
+  .process { background: linear-gradient(180deg, var(--brand-950), #0e3b3f); color: var(--on-dark); }
+  .track { position: relative; }
+  .steps { list-style: none; padding: 0; }
+  .rail { position: absolute; left: 19px; width: 2px; background: rgba(255, 255, 255, .12); border-radius: 2px; overflow: hidden; }
+  .fill { position: absolute; inset: 0; background: var(--mint); transform: scaleY(0); transform-origin: top; }
+  .step { position: relative; padding-left: 68px; }
+  .dot { position: absolute; left: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #123f43; border: 1.5px solid rgba(255, 255, 255, .2); color: var(--on-dark-2); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; transition: background .35s, color .35s, border-color .35s; }
+  .step.done .dot, .step.active .dot { background: var(--mint); border-color: var(--mint); color: var(--brand-950); }
+  .copy p { color: var(--on-dark-2); margin-top: 8px; max-width: 40ch; }
+  .btn { margin-top: clamp(40px, 5vw, 64px); }
+  @media (min-width: 1024px) {
+    .grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; }
+    .section-head { margin-bottom: 24px; }
+    .step { min-height: 62vh; display: flex; align-items: center; }
+    .dot { top: 50%; transform: translateY(-50%); }
+    .rail { top: 31vh; bottom: 31vh; }
+    .copy { opacity: .5; transition: opacity .35s; }
+    .step.active .copy { opacity: 1; }
+    .inline { display: none; }
+    .stage { position: sticky; top: calc(var(--header-h) + 24px); height: calc(100vh - var(--header-h) - 48px); max-height: 720px; display: grid; align-self: start; }
+    .slot { grid-area: 1 / 1; display: grid; align-items: center; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .4s var(--ease), transform .5s var(--ease), visibility .4s; }
+    .slot.active { opacity: 1; visibility: visible; transform: none; }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .slot :global(.row) { opacity: 0; transform: translateY(8px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+    .slot.active :global(.row) { opacity: 1; transform: none; transition-delay: calc(.2s + var(--r, 0) * .09s); }
+  }
+  @media (max-width: 1023px) {
+    .stage { display: none; }
+    .rail { top: 20px; bottom: 60px; }
+    .dot { top: 0; }
+    .step { padding: 6px 0 48px 60px; }
+    .inline { margin-top: 24px; margin-left: -12px; }
+  }
+  @media (max-width: 479px) { .step { padding-left: 52px; } .inline { margin-left: -36px; } }
+</style>

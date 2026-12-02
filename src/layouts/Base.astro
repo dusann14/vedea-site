@@ -53,7 +53,7 @@ const graph = [
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
     {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
   </head>
   <body>

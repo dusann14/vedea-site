@@ -1,11 +1,14 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Browser from '../components/Browser.astro';
 import Phone from '../components/Phone.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
+import Showcase from '../components/home/Showcase.astro';
+import Process from '../components/home/Process.astro';
+import Compare from '../components/home/Compare.astro';
+import Security from '../components/home/Security.astro';
 import { SITE, url, demoHref } from '../config';
 import { features } from '../data/features';
 import { screen } from '../data/screens';
@@ -19,29 +22,6 @@ const hubNodes = [
   { label: 'Troškovi', icon: 'receipt', x: 50, y: 94 },
   { label: 'Dokumenti', icon: 'folder', x: 10, y: 72 },
   { label: 'Tim', icon: 'team', x: 10, y: 28 }
-] as const;
-
-const bento = [
-  { f: features[0], shot: 'matter', cls: 'wide' },
-  { f: features[1], shot: 'invoices-out', cls: 'tall' },
-  { f: features[2], shot: 'expense', cls: '' },
-  { f: features[3], shot: 'categories', cls: '' },
-  { f: features[4], shot: 'feed', cls: '' },
-  { f: features[5], shot: 'audit', cls: 'wide' }
-] as const;
-
-const flow = [
-  { n: '1', title: 'Skenirajte račun', text: 'Kamerom telefona, slikom ili PDF-om. QR kod se pronalazi i na izgužvanom računu.' },
-  { n: '2', title: 'Podaci stižu sami', text: 'Prodavac, PIB, stavke, porezi i iznos dolaze sa sajta Poreske uprave za par sekundi.' },
-  { n: '3', title: 'Odobrenje', text: 'Izabrani odobravaoci dobijaju zadatak, a brojač u meniju se menja uživo.' },
-  { n: '4', title: 'Prefakturisanje klijentu', text: 'Odobren trošak ide na predmet i ulazi u sledeću fakturu koja odlazi na SEF.' }
-];
-
-const security = [
-  { icon: 'users', title: 'Uloge', text: 'Administrator, partner, zaposleni, finansije i HR.' },
-  { icon: 'layers', title: 'Odvojene kompanije', text: 'Više pravnih lica, a podaci svakog strogo odvojeni.' },
-  { icon: 'search', title: 'Audit', text: 'Ko je, šta i kada uradio, za svaki važan događaj.' },
-  { icon: 'shield', title: 'Vaša instalacija', text: 'Sopstvena instalacija i baza za svakog klijenta.' }
 ] as const;
 
 const faq = [
@@ -77,23 +57,18 @@ const jsonLd = [
   <section class="hero on-dark">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-copy">
-      <p class="kind reveal">{SITE.tagline}</p>
-      <h1 class="h-display reveal" style="--d:.08s">Ceo posao kancelarije.<br /><span class="serif grad">Jedna aplikacija.</span></h1>
-      <p class="lead reveal" style="--d:.16s">Predmeti, evidencija rada, fakture sa direktnim slanjem na SEF, troškovi sa fiskalnih računa, dokumenti i tim. Sve povezano oko predmeta, za advokatske i konsultantske kancelarije.</p>
-      <div class="hero-cta reveal" style="--d:.24s">
+      <p class="kind" data-in>{SITE.tagline}</p>
+      <h1 class="h-display"><span class="ln"><span data-line>Ceo posao kancelarije.</span></span> <span class="ln"><span data-line class="grad">Jedna aplikacija.</span></span></h1>
+      <p class="lead" data-in>Predmeti, evidencija rada, fakture sa direktnim slanjem na SEF, troškovi sa fiskalnih računa, dokumenti i tim. Sve povezano oko predmeta.</p>
+      <div class="hero-cta" data-in>
         <a href={demoHref} class="btn btn-primary">Zakaži demo <Icon name="arrow" /></a>
         <a href={url('/funkcionalnosti/')} class="btn btn-ghost-dark">Pogledaj funkcionalnosti</a>
       </div>
-      <ul class="hero-proof reveal" style="--d:.32s">
-        <li><Icon name="check" size={18} /> Direktno na SEF</li>
-        <li><Icon name="check" size={18} /> Radi u pregledaču</li>
-        <li><Icon name="check" size={18} /> Vaša instalacija i baza</li>
-      </ul>
     </div>
-    <div class="container hero-stage">
+    <div class="hero-stage" data-stage>
       <div class="stage-box">
-        <Browser src={screen('dashboard')} alt="Vedea pregled kompanije: naplativi sati, iskorišćenost, fakturisano, naplaćeno i nenaplaćeno" eager />
-        <div class="hero-phone"><Phone src={screen('m-dashboard-dark')} alt="Vedea pregled na telefonu, tamna tema" eager /></div>
+        <div data-plane><Browser src={screen('dashboard')} alt="Vedea pregled kompanije: naplativi sati, iskorišćenost, fakturisano, naplaćeno i nenaplaćeno" eager sizes="(max-width: 1360px) 100vw, 1320px" events={['Uplata evidentirana za RS-2026-011', 'Odobren trošak 9.227,00 RSD', 'RS-2026-012 poslata na SEF']} /></div>
+        <div class="hero-phone" data-phone><Phone src={screen('m-dashboard-dark')} alt="Vedea pregled na telefonu, tamna tema" eager /></div>
       </div>
     </div>
   </section>
@@ -115,9 +90,9 @@ const jsonLd = [
           <li><Icon name="x" size={16} /> Zahtevi za odmor mejlom</li>
         </ul>
       </div>
-      <div class="hub reveal" style="--d:.1s" role="img" aria-label="Predmet je povezan sa klijentima, radom, fakturama, troškovima, dokumentima i timom">
+      <div class="hub" data-hub role="img" aria-label="Predmet je povezan sa klijentima, radom, fakturama, troškovima, dokumentima i timom">
         <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {hubNodes.map((n) => <line x1="50" y1="50" x2={n.x} y2={n.y} />)}
+          {hubNodes.map((n) => <line pathLength="1" x1="50" y1="50" x2={n.x} y2={n.y} />)}
         </svg>
         <div class="hub-ring r1"></div><div class="hub-ring r2"></div>
         <div class="hub-core"><Icon name="briefcase" size={30} /><strong>Predmet</strong></div>
@@ -129,80 +104,33 @@ const jsonLd = [
   </section>
 
   <section class="section features-sec" id="funkcionalnosti">
-    <div class="container">
-      <div class="section-head center reveal">
+    <div class="container wide">
+      <div class="section-head reveal">
         <h2 class="h-1">Sve što kancelariji treba, <span class="serif grad-dark">ništa što joj smeta.</span></h2>
         <p class="lead">Šest celina koje rade zajedno, od prvog sastanka sa klijentom do naplaćene fakture.</p>
       </div>
-      <div class="bento">
-        {bento.map(({ f, shot, cls }, i) => (
-          <a href={url(`/funkcionalnosti/${f.slug}/`)} class:list={['tile', 'reveal', cls]} style={`--d:${(i % 3) * 0.08}s`}>
-            <div class="tile-copy">
-              <span class="tile-ico"><Icon name={f.icon} /></span>
-              <h3 class="h-3">{f.name}</h3>
-              <p>{f.short}</p>
-              <span class="more">Saznajte više <Icon name="arrow" size={16} /></span>
-            </div>
-            <div class="tile-shot">
-              <Picture src={screen(shot)} alt={`${f.name} u aplikaciji Vedea`} formats={['avif', 'webp']} widths={[640, 960, 1440]} sizes="(max-width: 767px) 100vw, 640px" loading="lazy" />
-            </div>
-          </a>
-        ))}
-      </div>
+      <div class="reveal"><Showcase /></div>
     </div>
   </section>
 
-  <section class="section flow-sec on-dark" id="kako-radi">
-    <div class="container flow-grid">
-      <div>
-        <div class="section-head reveal">
-          <span class="eyebrow">Kako radi</span>
-          <h2 class="h-1">Od fiskalnog računa <span class="serif grad">do fakture klijentu</span></h2>
-          <p class="lead">Najbolji primer kako Vedea povezuje stvari: trošak sa terena završava na fakturi klijentu bez ijednog prepisanog broja.</p>
-        </div>
-        <ol class="steps">
-          {flow.map((s, i) => (
-            <li class="step reveal" style={`--d:${i * 0.08}s`}>
-              <span class="num">{s.n}</span>
-              <div><h3 class="h-3">{s.title}</h3><p>{s.text}</p></div>
-            </li>
-          ))}
-        </ol>
-        <a href={url('/funkcionalnosti/troskovi-fiskalni-racuni/')} class="btn btn-ghost-dark reveal">Više o troškovima <Icon name="arrow" /></a>
-      </div>
-      <div class="flow-visual reveal" style="--d:.1s">
-        <div class="scan-phone">
-          <Phone src={screen('m-expense-new')} alt="Novi trošak na telefonu: skeniranje QR koda, slika ili PDF računa ili ručni unos" />
-          <div class="scan-beam" aria-hidden="true"></div>
-        </div>
-        <div class="flow-card fc1"><span class="chip-ico ok"><Icon name="sparkle" size={18} /></span><span><strong>Drina Auto d.o.o.</strong><small>Podaci preuzeti sa sajta Poreske uprave</small></span></div>
-        <div class="flow-card fc2"><span class="chip-ico"><Icon name="briefcase" size={18} /></span><span><strong>Godišnje pravno savetovanje</strong><small>Trošak dodat na predmet</small></span></div>
-      </div>
-    </div>
-  </section>
+  <Process />
 
   <section class="section compare-sec">
     <div class="container">
       <div class="section-head center reveal">
         <h2 class="h-1">Lepo i danju <span class="serif grad-dark">i noću.</span></h2>
-        <p class="lead">Pregledan interfejs, svetla i tamna tema, tri jezika. Povucite klizač.</p>
+        <p class="lead">Svetla tema za dan, tamna za veče. Povucite klizač ili izaberite temu.</p>
       </div>
-      <div class="compare reveal" data-compare style="--x:50%">
-        <div class="cmp-layer"><Picture src={screen('dashboard-dark')} alt="Vedea pregled u tamnoj temi" formats={['avif', 'webp']} widths={[960, 1440, 2000, 2880]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /></div>
-        <div class="cmp-layer top"><Picture src={screen('dashboard')} alt="Vedea pregled u svetloj temi" formats={['avif', 'webp']} widths={[960, 1440, 2000, 2880]} sizes="(max-width: 1240px) 100vw, 1200px" loading="lazy" /></div>
-        <div class="cmp-handle" aria-hidden="true"><span><Icon name="arrow" size={16} /><Icon name="arrow" size={16} /></span></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Uporedi svetlu i tamnu temu" />
-        <span class="cmp-tag l">Svetla</span><span class="cmp-tag r">Tamna</span>
-      </div>
+      <div class="reveal"><Compare /></div>
     </div>
   </section>
 
   <section class="section devices" id="svuda">
     <div class="container devices-grid">
-      <div class="fan reveal">
-        <div class="ph p1"><Phone src={screen('m-matters')} alt="Lista predmeta na telefonu" /></div>
-        <div class="ph p2"><Phone src={screen('m-dashboard')} alt="Pregled kompanije na telefonu" /></div>
-        <div class="ph p3"><Phone src={screen('m-expense')} alt="Detalj troška na telefonu" /></div>
+      <div class="phones" data-phones>
+        <div class="ph"><Phone src={screen('m-matters')} alt="Lista predmeta na telefonu" /></div>
+        <div class="ph mid"><Phone src={screen('m-dashboard')} alt="Pregled kompanije na telefonu" /></div>
+        <div class="ph"><Phone src={screen('m-expense')} alt="Detalj troška na telefonu" /></div>
       </div>
       <div class="section-head reveal" style="--d:.1s">
         <span class="eyebrow">Svuda sa vama</span>
@@ -218,24 +146,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section sec-sec on-dark" id="bezbednost">
-    <div class="container">
-      <div class="sec-top">
-        <div class="section-head reveal">
-          <span class="eyebrow">Bezbednost</span>
-          <h2 class="h-1">Podaci klijenata <span class="serif grad">su svetinja.</span></h2>
-          <p class="lead">Advokatska tajna nije opcija. Zato svako vidi samo ono što sme, svaka važna akcija ostaje zabeležena, a vaši podaci žive u vašoj instalaciji.</p>
-          <a href={url('/funkcionalnosti/bezbednost/')} class="btn btn-ghost-dark">Kako štitimo podatke <Icon name="arrow" /></a>
-        </div>
-        <div class="sec-cards">
-          {security.map((s, i) => (
-            <div class="sec-card reveal" style={`--d:${i * 0.08}s`}><span class="tile-ico dark"><Icon name={s.icon} /></span><h3 class="h-3">{s.title}</h3><p>{s.text}</p></div>
-          ))}
-        </div>
-      </div>
-      <div class="sec-shot reveal"><Browser src={screen('audit')} alt="Audit dnevnik događaja u aplikaciji Vedea" /></div>
-    </div>
-  </section>
+  <Security />
 
   <section class="section faq-sec" id="pitanja">
     <div class="container faq-grid">
@@ -251,34 +162,28 @@ const jsonLd = [
 </Base>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((box) => {
-    const input = box.querySelector('input');
-    input?.addEventListener('input', () => box.style.setProperty('--x', `${input.value}%`));
-  });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('../scripts/home-motion').then((m) => m.start());
 </script>
 
 <style>
-  .hero { position: relative; overflow-x: clip; z-index: 1; color: var(--on-dark); padding-top: calc(var(--header-h) + clamp(48px, 8vw, 96px)); isolation: isolate; }
-  .hero-bg { position: absolute; inset: 0 0 clamp(110px, 17vw, 250px) 0; z-index: -1; overflow: hidden; background: var(--brand-950); }
-  .hero-copy { display: grid; justify-items: center; text-align: center; gap: 26px; }
-  .hero-copy .h-display { max-width: 1000px; }
-  .hero-copy .lead { max-width: 720px; }
+  .hero { position: relative; isolation: isolate; color: var(--on-dark); padding-top: calc(var(--header-h) + clamp(32px, 3.6vw, 52px)); overflow-x: clip; }
+  .hero-bg { position: absolute; inset: 0 0 clamp(90px, 14vw, 220px) 0; z-index: -1; background: radial-gradient(120% 90% at 50% 0%, #17555a 0%, #0f3f43 42%, var(--brand-950) 78%); }
+  .hero-copy { display: grid; justify-items: center; text-align: center; gap: 20px; }
+  .hero-copy .lead { max-width: 660px; }
   .kind { color: var(--mint); font-size: 17px; font-weight: 600; }
+  .ln { display: block; overflow: clip; overflow-clip-margin: .12em; }
+  .ln > span { display: inline-block; padding-bottom: .06em; }
   .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-  .hero-proof { list-style: none; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; font-size: 14px; color: var(--on-dark-2); }
-  .hero-proof li { display: inline-flex; align-items: center; gap: 6px; }
-  .hero-proof :global(svg) { color: var(--mint); }
-
-  .hero-stage { margin-top: clamp(44px, 6vw, 72px); }
-  .stage-box { position: relative; max-width: 1120px; margin-inline: auto; }
-  .chip-ico { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--mint-soft); color: var(--brand-600); }
-  .chip-ico.ok { background: #dcf5e8; color: #1f8a5b; }
-  .hero-phone { position: absolute; right: -2%; bottom: 6%; width: clamp(120px, 16%, 190px); }
-
-  .facts { padding-block: 56px 0; }
-  .facts ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 28px; border-bottom: 1px solid var(--line); padding-bottom: 40px; }
+  .hero-stage { margin: clamp(44px, 5vw, 68px) auto 0; padding-inline: var(--gutter); max-width: calc(1320px + var(--gutter) * 2); }
+  .stage-box { position: relative; }
+  .hero-phone { position: absolute; right: -10px; bottom: -34px; width: clamp(104px, 14%, 190px); }
+  .facts { padding-block: 84px 0; }
+  .facts ul { list-style: none; padding: 0 0 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 28px; border-bottom: 1px solid var(--line); }
   .facts li { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-2); }
   .facts :global(svg) { color: var(--brand-500); flex: none; }
+  .wide { max-width: calc(1320px + var(--gutter) * 2); }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+  .ph { padding-top: 56px; } .ph.mid { padding-top: 0; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
   .split .section-head { margin-bottom: 0; }
@@ -288,7 +193,7 @@ const jsonLd = [
 
   .hub { position: relative; aspect-ratio: 1; width: 100%; max-width: 520px; margin-inline: auto; }
   .hub-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .hub-lines line { stroke: var(--brand-400); vector-effect: non-scaling-stroke; stroke-width: 1.5; opacity: .45; }
+  .hub-lines line { stroke: var(--brand-400); stroke-width: .3; opacity: .45; }
   .hub-ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px dashed var(--line-2); transform: translate(-50%, -50%); }
   .r1 { width: 58%; height: 58%; }
   .r2 { width: 84%; height: 84%; border-style: solid; border-color: var(--line); }
@@ -296,104 +201,42 @@ const jsonLd = [
   .hub-node { position: absolute; width: max-content; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 14px; font-weight: 640; white-space: nowrap; }
   .hub-node :global(svg) { color: var(--brand-500); flex: none; }
 
-  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .tile { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); overflow: hidden; min-height: 420px; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s; }
-  .tile:hover { box-shadow: var(--shadow); border-color: var(--line-2); }
-  .tile.wide { grid-column: span 2; flex-direction: row; }
-  .tile.tall { grid-row: span 2; }
-  .tile-copy { padding: 30px 30px 20px; display: grid; gap: 10px; align-content: start; }
-  .tile.wide .tile-copy { width: 42%; flex: none; padding: 36px; }
-  .tile-copy p { color: var(--muted); font-size: 15.5px; }
-  .tile-ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--mint-soft); color: var(--brand-600); margin-bottom: 6px; }
-  .tile-ico.dark { background: rgba(134, 227, 199, .12); color: var(--mint); }
-  .more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 650; color: var(--brand-600); margin-top: 6px; }
-  .more :global(svg) { transition: transform .2s; }
-  .tile:hover .more :global(svg) { transform: translateX(4px); }
-  .tile-shot { flex: 1; position: relative; margin: 0 0 0 30px; border-radius: 14px 0 0 0; overflow: hidden; border: 1px solid var(--line); border-right: 0; border-bottom: 0; min-height: 200px; background: var(--bg-2); }
-  .tile.wide .tile-shot { margin: 36px 0 0 0; }
-  .tile.wide .tile-shot :global(img) { left: -24%; width: 128%; }
-  .tile.tall .tile-shot :global(img) { left: -48.5%; width: 260%; }
-  .tile-shot :global(img) { position: absolute; top: 0; left: -34%; width: 175%; max-width: none; height: auto; transform-origin: 0 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-
-  .flow-sec { background: var(--brand-950); color: var(--on-dark); overflow: hidden; isolation: isolate; }
-  .flow-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
-  .steps { list-style: none; padding: 0; display: grid; gap: 6px; margin-bottom: 36px; counter-reset: s; }
-  .step { display: flex; gap: 22px; padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
-  .step p { color: var(--on-dark-2); margin-top: 6px; font-size: 16px; }
-  .num { flex: none; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.75; color: var(--mint); width: 32px; }
-  .flow-visual { position: relative; display: grid; place-items: center; padding: 64px 0; }
-  .scan-phone { position: relative; width: min(300px, 70%); }
-  .scan-beam { position: absolute; left: 10%; right: 10%; top: 20%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--mint), transparent); animation: beam 3.2s ease-in-out infinite; }
-  @keyframes beam { 50% { top: 62%; } }
-  .flow-card { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 16px; background: rgba(255, 255, 255, .95); color: var(--ink); box-shadow: var(--shadow-lg); font-size: 14px; line-height: 1.3; max-width: 270px; }
-  .flow-card strong { display: block; font-weight: 680; }
-  .flow-card small { display: block; color: var(--muted); font-size: 12.5px; }
-  .fc1 { left: 0; top: 0; }
-  .fc2 { right: 0; bottom: 0; }
-
-  .compare { position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg), 0 0 0 1px rgba(11, 33, 35, .08); aspect-ratio: 16 / 10; user-select: none; }
-  .cmp-layer { position: absolute; inset: 0; }
-  .cmp-layer :global(img), .cmp-layer :global(picture) { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top left; }
-  .cmp-layer.top { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
-  .cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(11, 33, 35, .15); transform: translateX(-1px); pointer-events: none; }
-  .cmp-handle span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center; color: var(--brand-700); }
-  .cmp-handle span :global(svg:first-child) { transform: rotate(180deg) translateX(-2px); }
-  .cmp-handle span :global(svg) { width: 14px; height: 14px; }
-  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-  .compare input:focus-visible + .cmp-tag { outline: 2px solid var(--brand-400); }
-  .cmp-tag { position: absolute; bottom: 16px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 650; background: rgba(255, 255, 255, .9); color: var(--ink); pointer-events: none; }
-  .cmp-tag.l { left: 21%; } .cmp-tag.r { right: 16px; background: rgba(10, 38, 39, .85); color: #fff; }
-
   .devices { overflow-x: clip; }
-  .devices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .devices-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
   .devices-grid .section-head { margin-bottom: 0; }
-  .fan { position: relative; height: clamp(440px, 46vw, 600px); }
-  .ph { position: absolute; width: 42%; top: 50%; left: 50%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-  .p1 { transform: translate(-115%, -46%) rotate(0); }
-  .p2 { transform: translate(-50%, -54%); z-index: 2; }
-  .p3 { transform: translate(15%, -46%) rotate(0); }
   .ticks { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
   .ticks li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15.5px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
   .ticks :global(svg) { color: var(--brand-500); flex: none; }
-
-  .sec-sec { background: var(--brand-950); color: var(--on-dark); overflow-x: clip; z-index: 1; }
-  .sec-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: start; }
-  .sec-top .section-head { margin-bottom: 0; justify-items: start; }
-  .sec-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .sec-card { padding: 26px; border-radius: 20px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .09); display: grid; gap: 6px; }
-  .sec-card p { color: var(--on-dark-2); font-size: 15px; }
-  .sec-shot { margin-top: clamp(48px, 7vw, 88px); margin-bottom: -18%; }
 
   .faq-sec { padding-top: clamp(140px, 18vw, 260px); }
   .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
   .faq-grid .section-head { position: sticky; top: calc(var(--header-h) + 32px); }
   .link { color: var(--brand-600); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
+  /* Entrance: headline by lines, then the text and buttons, then the product. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-line] { animation: line .9s var(--ease) backwards; }
+    .ln:nth-of-type(2) [data-line] { animation-delay: .12s; }
+    [data-in] { animation: rise .6s var(--ease) backwards .4s; }
+    .hero-copy .lead { animation-delay: .48s; } .hero-cta { animation-delay: .56s; } .kind { animation-delay: .1s; }
+    [data-plane] { animation: rise-far .9s var(--ease) backwards .6s; }
+    [data-phone] { animation: rise-far .8s var(--ease) backwards .95s; }
+    @keyframes line { from { transform: translateY(105%); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes rise-far { from { opacity: 0; transform: translateY(48px); } }
+  }
   @media (max-width: 1023px) {
-    .split, .flow-grid, .devices-grid, .sec-top, .faq-grid { grid-template-columns: 1fr; }
+    .split, .devices-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
     .faq-grid .section-head { position: static; }
-    .bento { grid-template-columns: 1fr 1fr; }
-    .tile.wide { grid-column: span 2; }
-    .tile.tall { grid-row: auto; }
-    .devices-grid .fan { order: 2; width: 100%; max-width: 500px; height: 560px; margin: 24px auto 0; }
-    .hero-phone { right: 1%; }
+    .phones { order: 2; max-width: 620px; margin-inline: auto; }
   }
   @media (max-width: 767px) {
-    .bento { grid-template-columns: 1fr; }
-    .tile.wide { grid-column: auto; flex-direction: column; }
-    .tile.wide .tile-copy { width: auto; padding: 26px 26px 18px; }
-    .tile.wide .tile-shot { margin: 0 0 0 26px; }
-    .tile { min-height: 380px; }
-    .tile-copy { padding: 26px 26px 18px; }
-    .tile-shot { margin-left: 26px; }
-    .hero-phone { width: 26%; right: 2%; bottom: -4%; }
+    .hero-phone { width: 25%; right: 4px; bottom: -22px; }
+    .facts ul { grid-template-columns: 1fr 1fr; gap: 12px 16px; } .facts li { font-size: 15px; align-items: start; }
     .ticks { grid-template-columns: 1fr; }
-    .sec-cards { grid-template-columns: 1fr; }
     .hub { max-width: 290px; }
     .hub-node { font-size: 12px; padding: 7px 10px; gap: 6px; }
     .hub-node :global(svg) { width: 15px; height: 15px; }
-    .flow-card { max-width: 230px; }
-    .compare { aspect-ratio: 4 / 3; }
-    .devices-grid .fan { height: 440px; }
+    .phones { gap: 10px; grid-template-columns: 1fr 1fr; } .ph:last-child { display: none; } .ph { padding-top: 32px; }
   }
 </style>

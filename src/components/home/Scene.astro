@@ -1,0 +1,80 @@
+---
+import Phone from '../Phone.astro';
+import Icon from '../Icon.astro';
+import { screen } from '../../data/screens';
+interface Props { n: number }
+const { n } = Astro.props;
+---
+{n === 0 && (
+  <div class="scene scan">
+    <div class="phone-box"><Phone src={screen('m-expense-new')} alt="Novi trošak na telefonu: skeniranje QR koda, slika ili PDF računa ili ručni unos" /></div>
+    <div class="paper" aria-hidden="true">
+      <b>FISKALNI RAČUN</b><i></i><i class="s"></i><i></i>
+      <svg viewBox="0 0 21 21" class="qr"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM9 1h2v3H9zM12 5h1v3h-3V6h2zM8 9h3v2H8zM13 9h4v1h-4zM18 9h3v3h-3zM1 9h4v1H1zM9 13h2v4H9zM13 13h3v2h-3zM17 15h2v2h-2zM12 18h3v3h-3zM8 19h2v2H8zM18 19h3v2h-3zM3 11h3v1H3z" /><path class="w" d="M1.5 1.5h4v4h-4zM15.5 1.5h4v4h-4zM1.5 15.5h4v4h-4z" /><path d="M2.5 2.5h2v2h-2zM16.5 2.5h2v2h-2zM2.5 16.5h2v2h-2z" /></svg>
+      <span class="beam"></span>
+    </div>
+  </div>
+)}
+{n === 1 && (
+  <div class="scene"><div class="card">
+    <header><span class="badge info">Preuzeto sa sajta Poreske uprave</span></header>
+    <h4>Drina Auto d.o.o.</h4>
+    <dl>
+      <div class="row"><dt>PIB</dt><dd>189663304</dd></div>
+      <div class="row"><dt>Datum računa</dt><dd>18. 11. 2026.</dd></div>
+      <div class="row"><dt>Evro premijum BMB 95</dt><dd>46,2 × 199,72</dd></div>
+      <div class="row"><dt>PDV 20%</dt><dd>1.537,83 RSD</dd></div>
+      <div class="row total"><dt>Ukupno</dt><dd>9.227,00 RSD</dd></div>
+    </dl>
+  </div></div>
+)}
+{n === 2 && (
+  <div class="scene"><div class="card">
+    <header><span class="badge ok"><Icon name="check" size={15} /> Odobren</span><strong>9.227,00 RSD</strong></header>
+    <h4>Gorivo, put kod klijenta</h4>
+    <ul class="people">
+      <li class="row"><span class="av">AM</span><span>Ana Marković<small>Poslala na odobrenje</small></span><em>18. 11.</em></li>
+      <li class="row"><span class="av">MI</span><span>Marko Ilić<small>Odobrio trošak</small></span><em>19. 11.</em></li>
+    </ul>
+    <p class="note row"><Icon name="bell" size={17} /> Brojač zadataka u meniju se menja uživo</p>
+  </div></div>
+)}
+{n === 3 && (
+  <div class="scene"><div class="card">
+    <header><span class="badge ok"><Icon name="check" size={15} /> Poslata na SEF</span><strong>RS-2026-017</strong></header>
+    <h4>Godišnje pravno savetovanje</h4>
+    <dl>
+      <div class="row"><dt>Usluge po evidenciji rada</dt><dd>54.000,00 RSD</dd></div>
+      <div class="row mark"><dt>Troškovi: Drina Auto d.o.o.</dt><dd>9.227,00 RSD</dd></div>
+    </dl>
+    <p class="note row"><Icon name="briefcase" size={17} /> Predmet 26-0014, Medina Klinika d.o.o.</p>
+  </div></div>
+)}
+<style>
+  .scene { width: 100%; display: grid; place-items: center; }
+  .card { width: min(440px, 100%); padding: 28px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: var(--shadow-lg); display: grid; gap: 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header strong { font-variant-numeric: tabular-nums; }
+  h4 { font-size: 22px; font-weight: 640; letter-spacing: -.015em; line-height: 1.25; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .badge.ok { background: #e4f3ea; color: #20744a; } .badge.info { background: #e6f0f6; color: #2d5f7e; }
+  dl { display: grid; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
+  dt { color: var(--muted); } dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .total dd { font-size: 19px; }
+  .mark { background: var(--mint-soft); margin-inline: -12px; padding-inline: 12px; border-radius: 8px; border-top-color: transparent; } .mark dt { color: var(--ink); }
+  .people { list-style: none; padding: 0; }
+  .people .row { justify-content: flex-start; } .people em { margin-left: auto; font-style: normal; color: var(--muted); font-size: 14.5px; }
+  small { display: block; color: var(--muted); font-size: 14px; }
+  .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--mint-2); color: var(--brand-800); font-size: 13px; font-weight: 650; flex: none; }
+  .note { justify-content: flex-start; color: var(--muted); gap: 10px; } .note :global(svg) { color: var(--brand-500); flex: none; }
+  .scan { grid-template-columns: minmax(0, 250px) minmax(0, 170px); gap: 28px; justify-content: center; }
+  .phone-box { width: 100%; }
+  .paper { position: relative; width: 100%; padding: 22px 18px 24px; background: #fff; color: var(--ink); border-radius: 6px; display: grid; gap: 10px; justify-items: center; box-shadow: var(--shadow-lg); overflow: hidden; }
+  .paper b { font-size: 11px; letter-spacing: .02em; } .paper i { width: 100%; height: 6px; border-radius: 3px; background: var(--bg-2); } .paper .s { width: 60%; justify-self: start; }
+  .qr { width: 84px; height: 84px; margin-top: 8px; fill: var(--ink); shape-rendering: crispEdges; } .qr .w { fill: #fff; }
+  .beam { position: absolute; left: 14%; right: 14%; bottom: 112px; height: 2px; background: var(--brand-500); }
+  @media (prefers-reduced-motion: no-preference) { :global(.active) > .scene .beam, :global(.step.active) .beam { animation: beam 1.6s var(--ease) 2 both; } }
+  @keyframes beam { 50% { transform: translateY(90px); } }
+  @media (max-width: 479px) { .scan { grid-template-columns: minmax(0, 180px) minmax(0, 120px); gap: 16px; } .paper { padding: 16px 12px; } .card { padding: 22px; } .qr { width: 64px; height: 64px; } .beam { bottom: 84px; } }
+</style>

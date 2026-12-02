@@ -1,0 +1,78 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { url } from '../../config';
+import { features } from '../../data/features';
+import { screen, type ScreenName } from '../../data/screens';
+
+const shots: ScreenName[] = ['matter', 'invoices-out', 'expense', 'categories', 'feed', 'audit'];
+---
+<div class="show" data-show>
+  {features.map((f, i) => (
+    <article class:list={['feat', { on: i === 0 }]}>
+      <h3>
+        <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`feat-${f.slug}`}>
+          <span class="ico"><Icon name={f.icon} /></span><span class="name">{f.name}</span>
+        </button>
+      </h3>
+      <div class="body" id={`feat-${f.slug}`}><div class="inner">
+        <p>{f.short}</p>
+        <ul>{f.benefits.slice(0, 3).map((b) => <li>{b.title}</li>)}</ul>
+        <a href={url(`/funkcionalnosti/${f.slug}/`)} class="more">Više o celini {f.name} <Icon name="arrow" size={16} /></a>
+      </div></div>
+      <figure>
+        <Picture src={screen(shots[i])} alt={`${f.name} u aplikaciji Vedea`} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 1023px) 100vw, 780px" loading={i === 0 ? 'eager' : 'lazy'} />
+      </figure>
+    </article>
+  ))}
+</div>
+<style>
+  .show { position: relative; }
+  .feat { border-top: 1px solid var(--line); }
+  .feat:last-child { border-bottom: 1px solid var(--line); }
+  button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 19px; font-weight: 600; letter-spacing: -.01em; text-align: left; cursor: pointer; transition: color .2s; }
+  button:hover, .feat.on button { color: var(--ink); }
+  .ico { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; background: var(--bg-2); color: var(--muted); transition: background .25s, color .25s; }
+  .feat.on .ico { background: var(--brand-700); color: #fff; }
+  .inner > p { color: var(--ink-2); }
+  ul { list-style: none; padding: 0; margin: 12px 0 14px; display: grid; gap: 4px; color: var(--muted); font-size: 15.5px; }
+  li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-400); margin-right: 10px; vertical-align: middle; }
+  .more { display: inline-flex; align-items: center; gap: 6px; color: var(--brand-600); font-weight: 600; font-size: 15.5px; }
+  .more :global(svg) { transition: transform .2s var(--ease); }
+  .more:hover :global(svg) { transform: translateX(3px); }
+  figure { border-radius: 14px; overflow: hidden; background: var(--bg-2); box-shadow: 0 0 0 1px rgba(11, 33, 35, .08), var(--shadow); }
+  figure :global(img) { width: 100%; }
+  @media (min-width: 1024px) {
+    .show { padding-right: calc(62% + 56px); min-height: 600px; }
+    .body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s var(--ease), visibility .4s; }
+    .feat.on .body { grid-template-rows: 1fr; visibility: visible; }
+    .inner { overflow: hidden; padding-left: 54px; }
+    .feat.on .inner { padding-bottom: 24px; }
+    figure { position: absolute; top: 0; right: 0; width: 62%; aspect-ratio: 16 / 10; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .4s var(--ease), transform .5s var(--ease), visibility .4s; }
+    .feat.on figure { opacity: 1; visibility: visible; transform: none; }
+  }
+  @media (max-width: 1023px) {
+    .feat { padding-bottom: 28px; }
+    button { color: var(--ink); cursor: default; padding-bottom: 10px; }
+    .ico { background: var(--brand-700); color: #fff; }
+    .inner { padding-bottom: 20px; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .feat.on .ico :global(svg > *) { stroke-dasharray: 1; animation: draw .7s var(--ease) both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-show]').forEach((show) => {
+    const items = [...show.querySelectorAll<HTMLElement>('.feat')];
+    const wide = matchMedia('(min-width: 1024px)');
+    const sync = () => items.forEach((f) => f.querySelector('button')?.setAttribute('aria-expanded', String(!wide.matches || f.classList.contains('on'))));
+    sync();
+    wide.addEventListener('change', sync);
+    items.forEach((item) => item.querySelector('button')?.addEventListener('click', () => {
+      if (!wide.matches) return;
+      items.forEach((f) => f.classList.toggle('on', f === item));
+      sync();
+    }));
+  });
+</script>
