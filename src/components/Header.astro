@@ -12,7 +12,7 @@ const links = [
 ---
 <header class="site-header" data-header>
   <div class="container bar">
-    <a href={url('/')} class="brand" aria-label="PSP početna strana"><Logo dark /></a>
+    <a href={url('/')} class="brand" aria-label="Vedea početna strana"><Logo dark /></a>
     <nav class="nav" aria-label="Glavna navigacija">
       <div class="drop">
         <a href={url('/funkcionalnosti/')} class="nav-link">Funkcionalnosti</a>
@@ -52,13 +52,13 @@ const links = [
   .bar { height: 100%; display: flex; align-items: center; gap: 32px; }
   .brand { flex: none; }
   .nav { display: flex; align-items: center; gap: 4px; margin-right: auto; }
-  .nav-link { padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 560; color: var(--on-dark-2); transition: color .2s, background .2s; }
+  .nav-link { padding: 8px 14px; border-radius: 8px; font-size: 15px; font-weight: 560; color: var(--on-dark-2); transition: color .2s, background .2s; }
   .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .07); }
   .actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
   .btn-sm { min-height: 40px; padding: 0 18px; font-size: 15px; }
 
   .site-header.scrolled { background: rgba(250, 250, 247, .82); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-bottom-color: var(--line); }
-  .site-header.scrolled :global(.logo) { color: var(--ink); }
+  .site-header.scrolled :global(.logo) { --mark-a: var(--brand-700); --mark-b: var(--brand-400); color: var(--ink); }
   .site-header.scrolled .nav-link { color: var(--ink-2); }
   .site-header.scrolled .nav-link:hover { color: var(--ink); background: var(--bg-2); }
   .site-header.scrolled .btn-primary { --b-bg: var(--brand-800); --b-fg: #fff; box-shadow: var(--shadow-sm); }
@@ -82,7 +82,7 @@ const links = [
   .mobile[open] :global(.i-close) { display: block; }
   .mobile[open] :global(.i-open) { display: none; }
   .sheet { position: fixed; top: calc(var(--header-h) + 8px); left: 12px; right: 12px; max-height: calc(100dvh - var(--header-h) - 24px); overflow: auto; background: #fff; border-radius: 22px; padding: 14px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); display: grid; gap: 2px; }
-  .sheet-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 8px 12px; }
+  .sheet-label { font-size: 14px; font-weight: 600; color: var(--muted); padding: 8px 12px; }
   .sheet-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; font-weight: 600; color: var(--ink); }
   .sheet-item :global(svg) { color: var(--brand-500); }
   .sheet-item:hover { background: var(--bg-2); }
@@ -107,6 +107,8 @@ const links = [
   window.addEventListener('scroll', onScroll, { passive: true });
   document.querySelectorAll<HTMLDetailsElement>('.mobile').forEach((d) => {
     d.addEventListener('toggle', () => header?.classList.toggle('menu-open', d.open));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')?.focus(); } });
+    document.addEventListener('click', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
     d.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (d.open = false)));
   });
 </script>

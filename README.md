@@ -1,6 +1,6 @@
-# PSP — prezentacioni sajt
+# Vedea: prezentacioni sajt
 
-Statički sajt aplikacije PSP, napravljen u [Astro](https://astro.build)-u. Svaka strana se gradi unapred kao čist HTML, pa je sajt brz i dobro ga indeksiraju pretraživači.
+Statički sajt aplikacije Vedea, napravljen u [Astro](https://astro.build)-u. Svaka strana se gradi unapred kao čist HTML, pa je sajt brz i dobro ga indeksiraju pretraživači.
 
 ## Pokretanje
 

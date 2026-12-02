@@ -31,7 +31,7 @@ export const features: Feature[] = [
     title: 'Svaki predmet,',
     titleAccent: 'potpuna slika.',
     lead:
-      'Predmet je središte PSP-a. Na njemu su učesnici, tim, satnice, uneti rad, dokumenti, troškovi i fakture, pa niko više ne traži podatke po tabelama i mejlovima.',
+      'Predmet je središte Vedee. Na njemu su učesnici, tim, satnice, uneti rad, dokumenti, troškovi i fakture, pa niko više ne traži podatke po tabelama i mejlovima.',
     screen: 'matter',
     mobile: 'm-matters',
     benefits: [
@@ -65,7 +65,7 @@ export const features: Feature[] = [
     title: 'Od rada do SEF-a',
     titleAccent: 'bez prepisivanja.',
     lead:
-      'Faktura nastaje iz rada i troškova na predmetu i odlazi direktno na Sistem e-faktura. PSP prati status, uvozi ulazne fakture i vodi računa o uplatama i dugovanjima.',
+      'Faktura nastaje iz rada i troškova na predmetu i odlazi direktno na Sistem e-faktura. Vedea prati status, uvozi ulazne fakture i vodi računa o uplatama i dugovanjima.',
     screen: 'invoices-out',
     benefits: [
       { icon: 'layers', title: 'Pet vrsta dokumenata', text: 'Račun, avansni račun, predračun, knjižno odobrenje i knjižno zaduženje.' },
@@ -78,13 +78,13 @@ export const features: Feature[] = [
     steps: [
       { title: 'Izaberite rad i troškove', text: 'Nefakturisan rad i odobreni troškovi predmeta su već spremni.' },
       { title: 'Pregledajte fakturu', text: 'Broj se dodeljuje po kompaniji, vrsti i godini. Popusti i limiti se primenjuju sami.' },
-      { title: 'Pošaljite na SEF', text: 'PSP šalje dokument i prati njegov status dok ga kupac ne prihvati.' },
+      { title: 'Pošaljite na SEF', text: 'Vedea šalje dokument i prati njegov status dok ga kupac ne prihvati.' },
       { title: 'Evidentirajte uplatu', text: 'Uplata zatvara potraživanje, a pregled firme se odmah ažurira.' }
     ],
     faq: [
-      { q: 'Da li mi treba poseban program za SEF?', a: 'Ne. PSP komunicira sa Sistemom e-faktura preko zvaničnog API-ja, pomoću API ključa vaše kompanije.' },
+      { q: 'Da li mi treba poseban program za SEF?', a: 'Ne. Vedea komunicira sa Sistemom e-faktura preko zvaničnog API-ja, pomoću API ključa vaše kompanije.' },
       { q: 'Šta se dešava ako SEF ne odgovara?', a: 'Slanje se automatski ponavlja sa sve dužim razmakom, a ista faktura se nikad ne šalje dva puta.' },
-      { q: 'Da li dobijam i ulazne fakture?', a: 'Da. Ulazne fakture i fakture izdate direktno na SEF portalu se preuzimaju i povezuju sa partnerima u PSP-u.' },
+      { q: 'Da li dobijam i ulazne fakture?', a: 'Da. Ulazne fakture i fakture izdate direktno na SEF portalu se preuzimaju i povezuju sa partnerima u Vedei.' },
       { q: 'Mogu li da fakturišem u evrima?', a: 'Možete. Dokument može biti u stranoj valuti, uz kurs, a pregled prihoda i potraživanja se prikazuje po valuti.' }
     ]
   },
@@ -117,8 +117,8 @@ export const features: Feature[] = [
       { title: 'Prefakturišite', text: 'Odobren trošak ide na predmet i/ili u knjigovodstvo.' }
     ],
     faq: [
-      { q: 'Da li moram da instaliram aplikaciju na telefon?', a: 'Ne. PSP radi u pregledaču telefona, a skeniranje QR koda koristi kameru direktno iz pregledača.' },
-      { q: 'Šta ako se QR kod ne vidi dobro?', a: 'PSP isproba više obrada slike (poravnanje pozadine, uvećanje, isecanje), pa čita i izgužvane i kompresovane fotografije. Uvek postoji i ručni unos.' },
+      { q: 'Da li moram da instaliram aplikaciju na telefon?', a: 'Ne. Vedea radi u pregledaču telefona, a skeniranje QR koda koristi kameru direktno iz pregledača.' },
+      { q: 'Šta ako se QR kod ne vidi dobro?', a: 'Vedea isproba više obrada slike (poravnanje pozadine, uvećanje, isecanje), pa čita i izgužvane i kompresovane fotografije. Uvek postoji i ručni unos.' },
       { q: 'Da li radi sa PDF računima?', a: 'Da. Iz PDF računa se čita QR kod sa prve tri strane. Računi za komunalije sa IPS QR kodom se prepoznaju kao nefiskalni.' }
     ]
   },
@@ -139,7 +139,7 @@ export const features: Feature[] = [
       { icon: 'folder', title: 'Po vlasniku', text: 'Dokumenti kompanije, zaposlenog i predmeta, svaki na svom mestu.' },
       { icon: 'layers', title: 'Kategorije', text: 'Ugovori, punomoćja, podnesci, lična dokumenta. Kategorije definiše administrator.' },
       { icon: 'search', title: 'Pretraga po sadržaju', text: 'Pronađite dokument po rečima u tekstu, ne samo po nazivu fajla.' },
-      { icon: 'shield', title: 'Pouzdano čuvanje', text: 'Alfresco je sistem za dokumente koji koriste banke, državni organi i velike firme.' },
+      { icon: 'shield', title: 'Pouzdano čuvanje', text: 'Dokumenti se čuvaju u Alfresco sistemu, na vašoj instalaciji.' },
       { icon: 'invoice', title: 'Fakture u arhivi', text: 'PDF i XML svake izdate i primljene fakture se čuvaju automatski.' },
       { icon: 'receipt', title: 'Računi troškova', text: 'Slike i PDF računi troškova su sačuvani uz sam trošak.' }
     ],
@@ -149,7 +149,7 @@ export const features: Feature[] = [
       { title: 'Pronađite', text: 'Pretražite po nazivu ili po tekstu unutar dokumenta.' }
     ],
     faq: [
-      { q: 'Gde se čuvaju dokumenti?', a: 'U Alfresco sistemu za upravljanje dokumentima, na vašoj instalaciji. Podaci o dokumentima su u bazi PSP-a.' },
+      { q: 'Gde se čuvaju dokumenti?', a: 'U Alfresco sistemu za upravljanje dokumentima, na vašoj instalaciji. Podaci o dokumentima su u bazi Vedee.' },
       { q: 'Mogu li sam da definišem kategorije?', a: 'Da. Administrator dodaje i menja kategorije, a postojeće izmene se ne gube pri ažuriranju aplikacije.' }
     ]
   },

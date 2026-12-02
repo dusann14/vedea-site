@@ -29,7 +29,7 @@ const jsonLd = [{
             <ul>{f.benefits.slice(0, 3).map((b) => <li><Icon name="check" size={18} />{b.title}</li>)}</ul>
             <span class="more">Detaljnije <Icon name="arrow" size={16} /></span>
           </div>
-          <div class="shot"><Picture src={screen(f.screen)} alt={`${f.name} u aplikaciji PSP`} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 1023px) 100vw, 680px" loading={i === 0 ? 'eager' : 'lazy'} /></div>
+          <div class="shot"><Picture src={screen(f.screen)} alt={`${f.name} u aplikaciji Vedea`} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 1023px) 100vw, 680px" loading={i === 0 ? 'eager' : 'lazy'} /></div>
         </a>
       ))}
     </div>
@@ -41,7 +41,7 @@ const jsonLd = [{
   .list { margin-top: -40px; position: relative; z-index: 1; padding-bottom: 40px; }
   .rows { display: grid; gap: 28px; }
   .row { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: var(--radius-xl); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
-  .row:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .row:hover { box-shadow: var(--shadow-lg); }
   .row.flip .copy { order: 2; }
   .copy { display: grid; gap: 14px; justify-items: start; }
   .ico { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; background: var(--mint-soft); color: var(--brand-600); }
@@ -51,6 +51,5 @@ const jsonLd = [{
   .more { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--brand-600); margin-top: 4px; }
   .shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; background: var(--bg-2); }
   .shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-  .row:hover .shot :global(img) { transform: scale(1.03); }
   @media (max-width: 1023px) { .row { grid-template-columns: 1fr; } .row.flip .copy { order: 0; } }
 </style>
