@@ -1,6 +1,6 @@
 import type { ScreenName } from './screens';
 
-export type IconName = 'briefcase' | 'invoice' | 'receipt' | 'folder' | 'team' | 'shield' | 'clock' | 'users' | 'search' | 'bolt' | 'globe' | 'phone' | 'check' | 'chart' | 'calendar' | 'bell' | 'lock' | 'layers' | 'scan' | 'file' | 'sparkle' | 'link';
+export type IconName = 'briefcase' | 'invoice' | 'receipt' | 'folder' | 'team' | 'shield' | 'clock' | 'users' | 'search' | 'bolt' | 'globe' | 'phone' | 'check' | 'chart' | 'calendar' | 'bell' | 'lock' | 'layers' | 'scan' | 'file' | 'sparkle' | 'link' | 'chat';
 
 export interface Feature {
   slug: string;
@@ -182,6 +182,40 @@ export const features: Feature[] = [
     faq: [
       { q: 'Može li odmor da odobri više osoba?', a: 'Može. Odmor je odobren kada ga odobre svi izabrani odobravaoci. Ako odobre samo deo dana, važi presek njihovih odluka.' },
       { q: 'Da li se rođendani objavljuju automatski?', a: 'Samo ako zaposleni to dozvoli. Datum rođenja vide samo zaposleni, administratori i HR.' }
+    ]
+  },
+  {
+    slug: 'poruke',
+    icon: 'chat',
+    name: 'Poruke',
+    short: 'Interni čet za ceo tim: razgovori u dvoje, grupe i kanal za svaki predmet, sa fajlovima i pretragom.',
+    seoTitle: 'Interni čet za kancelariju: kanali po predmetu i fajlovi',
+    seoDescription:
+      'Poruke između kolega u dvoje, u grupama i u kanalu svakog predmeta. Fajlovi do 20 MB, odgovori na poruke, ko je na mreži i ko piše, pretraga poruka na ćirilici i latinici.',
+    title: 'Dogovor ostaje',
+    titleAccent: 'uz predmet.',
+    lead:
+      'Kolege se dopisuju u Vedei, a ne u privatnim aplikacijama. Svaki predmet ima svoj kanal sa timom koji na njemu radi, pa dogovori, nacrti i rokovi ostaju tamo gde im je mesto.',
+    screen: 'chat',
+    mobile: 'm-chat',
+    benefits: [
+      { icon: 'briefcase', title: 'Kanal za svaki predmet', text: 'Članovi su uvek tim predmeta: ko uđe u tim vidi kanal, ko izađe ga gubi.' },
+      { icon: 'team', title: 'U dvoje i u grupama', text: 'Razgovor sa kolegom ili grupa za tim, kancelariju ili projekat.' },
+      { icon: 'file', title: 'Fajlovi u razgovoru', text: 'Do 10 fajlova po poruci, do 20 MB svaki. Slike se vide odmah, a čuvaju se u Alfresco arhivi.' },
+      { icon: 'bolt', title: 'Uživo', text: 'Poruke stižu odmah, uz prikaz ko je na mreži, ko piše i broj nepročitanih u meniju.' },
+      { icon: 'link', title: 'Odgovor na poruku', text: 'Odgovorite na tačno određenu poruku, a klik na citat vodi do originala.' },
+      { icon: 'search', title: 'Pretraga poruka', text: 'Pronađite poruku ili fajl po rečima, svejedno da li su pisane ćirilicom ili latinicom.' }
+    ],
+    steps: [
+      { title: 'Izaberite kolegu ili grupu', text: 'Ili otvorite kanal sa stranice predmeta.' },
+      { title: 'Pišite i šaljite fajlove', text: 'Prevucite dokument, nalepite sliku ili izaberite fajl sa spajalicom.' },
+      { title: 'Pronađite kasnije', text: 'Pretraga vodi pravo do poruke, i posle više meseci.' }
+    ],
+    faq: [
+      { q: 'Ko vidi kanal predmeta?', a: 'Samo tim tog predmeta. Kada se tim promeni, menja se i spisak članova kanala, a ko izađe iz tima više ne vidi ni kanal ni fajlove.' },
+      { q: 'Gde se čuvaju fajlovi iz četa?', a: 'U Alfresco arhivi, u posebnoj fascikli razgovora koju vide samo njegovi članovi. Ne pojavljuju se u pretrazi ostalih dokumenata.' },
+      { q: 'Mogu li da izmenim ili obrišem poruku?', a: 'Možete, ali samo svoju. Ostali vide da je poruka izmenjena ili obrisana, a brisanje se beleži u audit dnevniku bez teksta poruke.' },
+      { q: 'Da li čet radi na telefonu?', a: 'Da. Na telefonu se poruke otvaraju preko celog ekrana, a na poruku se odgovara i prevlačenjem udesno.' }
     ]
   },
   {

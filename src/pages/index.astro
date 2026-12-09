@@ -13,7 +13,7 @@ import { SITE, url, demoHref } from '../config';
 import { features } from '../data/features';
 import { screen } from '../data/screens';
 
-const facts = ['e-Fakture na SEF-u', 'Fiskalni računi preko QR koda', 'Izveštaji u Word-u i PDF-u', 'Srpski · English · Русский', 'Telefon, tablet i računar', 'Audit svakog događaja', 'Više kompanija u jednoj instalaciji', 'Alfresco arhiva dokumenata'];
+const facts = ['e-Fakture na SEF-u', 'Fiskalni računi preko QR koda', 'Izveštaji u Word-u i PDF-u', 'Srpski · English · Русский', 'Telefon, tablet i računar', 'Audit svakog događaja', 'Više kompanija u jednoj instalaciji', 'Alfresco arhiva dokumenata', 'Čet sa kanalom za svaki predmet'];
 
 const hubNodes = [
   { label: 'Klijenti', icon: 'users', x: 50, y: 6 },
@@ -29,6 +29,7 @@ const faq = [
   { q: 'Da li Vedea šalje fakture direktno na SEF?', a: 'Da. Fakture, avansni računi i knjižna odobrenja se šalju direktno na Sistem e-faktura, a ulazne fakture se preuzimaju automatski.' },
   { q: 'Kako radi unos troškova sa fiskalnog računa?', a: 'Zaposleni telefonom skenira QR kod računa ili otpremi sliku ili PDF. Vedea preuzima podatke sa sajta Poreske uprave, a trošak ide na odobrenje i može se prefakturisati klijentu.' },
   { q: 'Da li radi na telefonu?', a: 'Da. Vedea je prilagođena telefonu, tabletu i računaru i radi u pregledaču, bez instalacije.' },
+  { q: 'Da li tim može da se dopisuje u Vedei?', a: 'Može. Kolege razmenjuju poruke i fajlove u dvoje, u grupama i u kanalu svakog predmeta, sa pretragom i obaveštenjima uživo, bez privatnih aplikacija za dopisivanje.' },
   { q: 'Gde se čuvaju podaci?', a: 'Svaki klijent dobija sopstvenu instalaciju i bazu podataka. Dokumenti se čuvaju u Alfresco sistemu za upravljanje dokumentima.' },
   { q: 'Mogu li da vodim više firmi?', a: 'Možete. Jedna instalacija podržava više pravnih lica iste organizacije, a korisnik bira kompaniju u kojoj radi.' }
 ];
@@ -107,7 +108,7 @@ const jsonLd = [
     <div class="container wide">
       <div class="section-head reveal">
         <h2 class="h-1">Sve što kancelariji treba, <span class="serif grad-dark">ništa što joj smeta.</span></h2>
-        <p class="lead">Šest celina koje rade zajedno, od prvog sastanka sa klijentom do naplaćene fakture.</p>
+        <p class="lead">Sedam celina koje rade zajedno, od prvog sastanka sa klijentom do naplaćene fakture.</p>
       </div>
       <div class="reveal"><Showcase /></div>
     </div>

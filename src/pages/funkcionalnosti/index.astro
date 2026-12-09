@@ -13,8 +13,8 @@ const jsonLd = [{
   itemListElement: features.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name, url: new URL(url(`/funkcionalnosti/${f.slug}/`), Astro.site).href }))
 }];
 ---
-<Base title="Funkcionalnosti" description={`Sve funkcionalnosti aplikacije ${SITE.name}: predmeti, fakturisanje i SEF, troškovi sa fiskalnih računa, dokumenti, tim i odmori, bezbednost i audit.`} jsonLd={jsonLd}>
-  <PageHero eyebrow="Funkcionalnosti" title="Šest celina," accent="jedan sistem." lead="Svaka celina rešava jedan deo posla, a zajedno pokrivaju ceo put od prvog sastanka sa klijentom do naplaćene fakture." crumbs={[{ href: url('/funkcionalnosti/'), label: 'Funkcionalnosti' }]}>
+<Base title="Funkcionalnosti" description={`Sve funkcionalnosti aplikacije ${SITE.name}: predmeti, fakturisanje i SEF, troškovi sa fiskalnih računa, dokumenti, tim i odmori, poruke i čet, bezbednost i audit.`} jsonLd={jsonLd}>
+  <PageHero eyebrow="Funkcionalnosti" title="Sedam celina," accent="jedan sistem." lead="Svaka celina rešava jedan deo posla, a zajedno pokrivaju ceo put od prvog sastanka sa klijentom do naplaćene fakture." crumbs={[{ href: url('/funkcionalnosti/'), label: 'Funkcionalnosti' }]}>
     <div slot="actions"><a href={demoHref} class="btn btn-primary">Zakaži demo <Icon name="arrow" /></a></div>
     <div class="spacer"></div>
   </PageHero>

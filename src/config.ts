@@ -3,7 +3,7 @@ export const SITE = {
   fullName: 'Vedea',
   tagline: 'Softver za advokatske i konsultantske kancelarije',
   description:
-    'Vedea je softver za advokatske i konsultantske kancelarije: predmeti, evidencija rada, fakturisanje sa direktnim slanjem na SEF, troškovi sa fiskalnih računa, dokumenti, odmori i tim na jednom mestu.',
+    'Vedea je softver za advokatske i konsultantske kancelarije: predmeti, evidencija rada, fakturisanje sa direktnim slanjem na SEF, troškovi sa fiskalnih računa, dokumenti, interni čet, odmori i tim na jednom mestu.',
   // ZAMENITI: ovo nije prava adresa. „Zakaži demo“ i kontakt šalju na nju.
   email: 'kontakt@example.com',
   locale: 'sr_RS',
